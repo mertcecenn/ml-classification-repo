@@ -60,22 +60,5 @@ Uygulama varsayılan olarak yerelde çalışır.
 5. Sonuç ekranında model çıktısını incele
 6. İstersen işlenmiş Excel dosyasını indir
 
-## Dikkat edilmesi gerekenler
 
-- `dropna` seçeneğinin adı kod içinde yanıltıcıdır; satır silmez, eksik değerleri doldurur.
-- Kod içinde `app.secret_key = 'supersecretkey'` sabit verilmiştir. Public repo için bunun ortam değişkenine taşınması tavsiye edilir.
-- Uygulama `debug=True` ile çalıştırılıyor. Yayınlamadan önce kapatılması daha doğru olur.
-- `missing_summary.html` dosyasında eksik veri yoksa `/preprocessing` adresine normal bağlantı ile gidiliyor; ancak backend bu route için yalnızca `POST` kabul ediyor. Bu nedenle o senaryoda küçük bir akış problemi oluşabilir.
 
-## Geliştirme önerileri
-
-- `SECRET_KEY` değerini `.env` üzerinden yönet
-- `debug=True` yerine ortam bazlı yapı kullan
-- Hata mesajlarını kullanıcı dostu hale getir
-- Model parametrelerini arayüzden seçilebilir yap
-- Eğitim öncesi veri doğrulama ve hedef sütun kontrollerini güçlendir
-- Sonuçları CSV/Excel/PDF dışa aktarma seçenekleri ekle
-
-## Lisans
-
-Bu depoda henüz lisans dosyası eklenmemiştir. Yayınlamadan önce uygun bir lisans (`MIT`, `Apache-2.0` vb.) eklemen tavsiye edilir.
