@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sınıflandırma Sonuçları</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; }
+    .card { border-radius: 15px; margin-bottom: 30px; }
+    .table { background-color: white; }
+    .alert { border-radius: 10px; }
+    .btn { border-radius: 5px; }
+    .tab-buttons { display: flex; justify-content: center; margin-bottom: 1rem; }
+    .tab-buttons button { margin: 0 5px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <div class="card shadow p-4">
+        <h3 class="mb-4 text-center">Sınıflandırma Sonuçları</h3>
+
+        {% if on_isleme %}
+        <div class="alert alert-secondary mb-4">
+          <h5>Uygulanan Ön İşleme Adımları</h5>
+          <div class="ms-3">
+            {{ on_isleme|safe }}
+          </div>
+        </div>
+        {% endif %}
+
+        {% for result in results %}
+        <div class="card shadow p-3 mb-5">
+          <h4 class="text-center mb-3">{{ result.model_name }}</h4>
+
+          <div class="tab-buttons">
+            <button class="btn btn-outline-primary" onclick="showTab('{{ loop.index }}', 'test')">Test Sonuçları</button>
+            <button class="btn btn-outline-secondary" onclick="showTab('{{ loop.index }}', 'train')">Eğitim Sonuçları</button>
+          </div>
+
+          <div id="tab-{{ loop.index }}-test" class="tab-content active">
+            <h5 class="text-center mb-2">Test Performans Tablosu</h5>
+            <div class="table-responsive">
+              {{ result.table|safe }}
+            </div>
+
+            <div class="mb-4 text-center">
+              <h5 class="mb-3">Confusion Matrix (Test)</h5>
+              <img src="data:image/png;base64,{{ result.grafik }}" class="img-fluid border shadow-sm mt-3" alt="Confusion Matrix" />
+              <div class="alert alert-info text-start mx-auto mt-3" style="max-width: 720px;">
+                <strong>Confusion Matrix Açıklaması:</strong>
+                <ul class="mt-2 mb-1">
+                  <li><strong>Satırlar</strong>: Gerçek sınıf etiketleri</li>
+                  <li><strong>Sütunlar</strong>: Modelin tahmin ettiği sınıflar</li>
+                  <li><strong>Köşegen</strong>: Doğru tahminler</li>
+                  <li><strong>Köşegen dışı</strong>: Yanlış tahminler</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="alert alert-success text-center mb-4">
+              <h5>Test Doğruluğu: {{ result.accuracy }}%</h5>
+              <p class="mb-0">{{ result.yorum }}</p>
+            </div>
+          </div>
+
+          <div id="tab-{{ loop.index }}-train" class="tab-content">
+            <h5 class="text-center mb-2">Eğitim Performans Tablosu</h5>
+            <div class="table-responsive">
+              {{ result.train_table|safe }}
+            </div>
+
+            <div class="alert alert-info text-center mt-4">
+              <strong>Eğitim Doğruluğu:</strong> {{ result.train_accuracy }}%
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="d-grid mt-4">
+          <a href="/" class="btn btn-secondary">Yeni Dosya Yükle</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function showTab(index, type) {
+    document.querySelectorAll(`#tab-${index}-test, #tab-${index}-train`).forEach(tab => {
+      tab.classList.remove('active');
+    });
+    document.getElementById(`tab-${index}-${type}`).classList.add('active');
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltips.forEach(el => new bootstrap.Tooltip(el));
+  });
+</script>
+</body>
+</html>

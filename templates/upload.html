@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Excel Yükle ve Sınıflandır</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 1.5rem;
+    }
+    .card, .model-box, .explanation-box {
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .model-step {
+      padding: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      background-color: #e9f2ff;
+      border: 1px solid #0d6efd;
+      border-radius: 10px;
+      color: #0d6efd;
+      text-align: center;
+    }
+    .list-group-item {
+      font-size: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .step-explanation-container {
+        flex-direction: column !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+
+    <div class="text-center mb-4">
+      <div class="bg-primary text-white py-3 rounded shadow-sm">
+        <h2 class="fw-bold mb-0">Makine Öğrenimi ile Veri Analizi Yazılımı</h2>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap step-explanation-container mb-4 gap-4">
+      <div class="col-lg-5 col-md-12 model-box bg-white p-3">
+        <h5 class="text-primary text-center mb-3">Model Adımları</h5>
+        <div class="model-step">1. Veri Yükleme</div>
+        <div class="model-step">2. Veri Ön İşleme</div>
+        <div class="model-step">3. Özellik Seçimi</div>
+        <div class="model-step">4. Model Eğitimi</div>
+        <div class="model-step">5. Tahmin Yapma</div>
+        <div class="model-step">6. Sonuç Değerlendirmesi</div>
+      </div>
+
+      <div class="col-lg-6 col-md-12 explanation-box bg-white p-4">
+        <h5 class="text-primary text-center mb-3">Süreç Açıklamaları</h5>
+        <ul class="list-group  list-group-flush">
+          <li class="list-group-item"><strong>Veri Yükleme:</strong> Kullanıcı Excel dosyasını yükler.</li>
+          <li class="list-group-item"><strong>Veri Ön İşleme:</strong> Bazı eksik/hatalı değerlerçıkarılır veya doldurulur.</li>
+          <li class="list-group-item"><strong>Özellik Seçimi:</strong> Kullanıcı modelde kullanılacak sütunları belirler.</li>
+          <li class="list-group-item"><strong>Model Eğitimi:</strong> Seçilen algoritmalarla eğitim yapılır.</li>
+          <li class="list-group-item"><strong>Tahmin Yapma:</strong> Model test verisi üzerinde tahmin yapar.</li>
+          <li class="list-group-item"><strong>Sonuç Değerlendirmesi:</strong> Doğruluk, duyarlılık ve F1 skoru analiz edilir.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card p-4">
+          <h4 class="text-center mb-4">Dosya Yükleme Alanı</h4>
+          <form action="/" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label class="form-label">Excel Dosyanızı Yükleyin (.xls, .xlsx, .xlsm):</label>
+              <input type="file" name="file" accept=".xls,.xlsx,.xlsm" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Kullanmak istediğiniz sınıflandırma algoritmalarını seçin:</label>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="model" value="decision_tree" id="alg1">
+                    <label class="form-check-label" for="alg1">Decision Tree</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="model" value="logistic_regression" id="alg2">
+                    <label class="form-check-label" for="alg2">Logistic Regression</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="model" value="knn" id="alg3">
+                    <label class="form-check-label" for="alg3">KNN</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="model" value="random_forest" id="alg4">
+                    <label class="form-check-label" for="alg4">Random Forest</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="model" value="naive_bayes" id="alg5">
+                    <label class="form-check-label" for="alg5">Naive Bayes</label>
+                  </div>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" name="model" value="mlp" id="alg6">
+                    <label class="form-check-label" for="alg6">MLP (Multi-layer Perceptron)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Verileri Modele Aktar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
